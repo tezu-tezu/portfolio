@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <meta
+    name="description"
+    content="コーダー・Web制作向けのシンプルな1ページポートフォリオです。"
+  />
+
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --bg-sub: #ece8e0;
+      --text: #3f433d;
+      --sub-text: #6f756d;
+      --line: #d8d3c9;
+      --main: #879283;
+      --main-dark: #6f796d;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(63, 67, 61, 0.08);
+      --radius: 20px;
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-head {
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--main);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .section-text {
+      margin-top: 14px;
+      color: var(--sub-text);
+      font-size: 0.98rem;
+    }
+
+    /* loading */
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #loading.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-inner {
+      text-align: center;
+    }
+
+    .loading-text {
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      color: var(--main);
+      margin-bottom: 20px;
+    }
+
+    .loading-dots {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .loading-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--main);
+      animation: dots 1s infinite ease-in-out;
+    }
+
+    .loading-dots span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .loading-dots span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes dots {
+      0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.5;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .header.scrolled {
+      background: rgba(247, 245, 241, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(63, 67, 61, 0.06);
+    }
+
+    .header-inner {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-list a {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-list a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 1px;
+      background: var(--text);
+      transition: width 0.3s ease;
+    }
+
+    .nav-list a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      position: absolute;
+      left: 9px;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: 0.3s ease;
+    }
+
+    .hamburger span:nth-child(1) {
+      top: 13px;
+    }
+
+    .hamburger span:nth-child(2) {
+      top: 20px;
+    }
+
+    .hamburger span:nth-child(3) {
+      top: 27px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(135,146,131,0.18), transparent 30%),
+        radial-gradient(circle at right 20% bottom 10%, rgba(135,146,131,0.12), transparent 24%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-copy .sub {
+      color: var(--main);
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+    }
+
+    .hero-text {
+      max-width: 560px;
+      color: var(--sub-text);
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 180px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      transition: 0.3s ease;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--main);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--main-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.65);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #ddd;
+    }
+
+    .hero-mini {
+      position: absolute;
+      right: -18px;
+      bottom: -20px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 16px 18px;
+      min-width: 220px;
+    }
+
+    .hero-mini small {
+      color: var(--sub-text);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .hero-mini strong {
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .scroll-guide {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      color: var(--sub-text);
+      letter-spacing: 0.16em;
+    }
+
+    /* about */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-photo {
+      background: var(--white);
+      padding: 18px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-photo img {
+      border-radius: 18px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    .about-name {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .about-ruby {
+      color: var(--sub-text);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .about-text p + p {
+      margin-top: 18px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tag-list li {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    /* career */
+    .timeline {
+      position: relative;
+      margin-top: 28px;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 36px 34px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 9px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--main);
+      box-shadow: 0 0 0 6px rgba(135,146,131,0.15);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--main);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .timeline-text {
+      color: var(--sub-text);
+    }
+
+    /* skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .skill-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .skill-rate {
+      font-size: 0.95rem;
+      color: var(--main);
+      font-weight: 700;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #ecebe6;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--main), #a7b2a1);
+      width: 0;
+      transition: width 1.2s ease;
+    }
+
+    .skill-card.is-visible .skill-fill {
+      width: var(--skill-level);
+    }
+
+    .skill-desc {
+      color: var(--sub-text);
+      font-size: 0.95rem;
+    }
+
+    /* works */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(63, 67, 61, 0.12);
+    }
+
+    .work-thumb {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #d9d9d9;
+    }
+
+    .work-body {
+      padding: 22px;
+    }
+
+    .work-category {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--main);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .work-title {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .work-text {
+      color: var(--sub-text);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .work-tags span {
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      background: var(--bg-sub);
+      border-radius: 999px;
+    }
+
+    /* contact */
+    .contact-box {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+    }
+
+    .contact-info p {
+      color: var(--sub-text);
+      margin-bottom: 18px;
+    }
+
+    .contact-list li + li {
+      margin-top: 12px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      background: #fcfbf9;
+    }
+
+    .form-group textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .form-note {
+      color: var(--sub-text);
+      font-size: 0.86rem;
+    }
+
+    /* footer */
+    .footer {
+      padding: 28px 0 36px;
+      text-align: center;
+      color: var(--sub-text);
+      font-size: 0.88rem;
+    }
+
+    /* fade */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-wrap,
+      .contact-grid,
+      .skills-grid,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-visual {
+        max-width: 560px;
+      }
+
+      .hero-mini {
+        right: 12px;
+        bottom: -12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 86px 0;
+      }
+
+      .header-inner {
+        min-height: 72px;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav {
+        position: fixed;
+        inset: 0;
+        background: rgba(247, 245, 241, 0.98);
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+      }
+
+      .nav.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .nav-list a {
+        font-size: 1.1rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 10vw, 3.6rem);
+      }
+
+      .hero-mini {
+        position: static;
+        margin-top: 16px;
+      }
+
+      .contact-box {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn {
+        width: 100%;
+      }
+
+      .timeline {
+        padding-left: 18px;
+      }
+
+      .timeline-item {
+        padding-left: 26px;
+      }
+
+      .timeline-item::before {
+        left: -18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading">
+    <div class="loading-inner">
+      <p class="loading-text">LOADING</p>
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#top" class="logo">MY PORTFOLIO</a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="#top">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#career">CAREER</a></li>
+          <li><a href="#skills">SKILL</a></li>
+          <li><a href="#works">WORK</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy fade-up">
+          <span class="sub">web coder / portfolio</span>
+          <h1 class="hero-title">
+            あたたかく、見やすく、<br />
+            伝わるWebサイトをつくる
+          </h1>
+          <p class="hero-text">
+            ご覧いただきありがとうございます。<br />
+            コーディングとWordPress実装を中心に学習・制作を行っている
+            Webコーダーのポートフォリオです。
+          </p>
+          <div class="hero-btns">
+            <a href="#works" class="btn btn-primary">制作実績を見る</a>
+            <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up">
+          <div class="hero-card">
+            <img
+              src="images/profile.jpg"
+              alt="プロフィール画像"
+              class="hero-image"
+            />
+          </div>
+          <div class="hero-mini">
+            <small>Specialty</small>
+            <strong>HTML / CSS / JS</strong>
+            <p>シンプルでやさしい雰囲気のサイト制作</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-guide">SCROLL</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">about</span>
+          <h2 class="section-title">私について</h2>
+          <p class="section-text">
+            ここはご自身の経歴や想いに合わせて書き換えてください。
+          </p>
+        </div>
+
+        <div class="about-wrap">
+          <div class="about-photo fade-up">
+            <img src="images/about-profile.jpg" alt="プロフィール写真" />
+          </div>
+
+          <div class="about-text fade-up">
+            <h3 class="about-name">山田 花子</h3>
+            <p class="about-ruby">やまだ はなこ / Web Coder</p>
+
+            <p>
+              大学卒業後は接客業・事務職を経験し、その後Web制作の学習を開始しました。
+              デザインカンプをもとに、見る人にとってわかりやすく、
+              心地よく閲覧できるサイトを丁寧に実装することを大切にしています。
+            </p>
+            <p>
+              現在はHTML/CSS、JavaScript、WordPressを中心に学習と制作を継続しながら、
+              実案件や自主制作を通してスキルアップに取り組んでいます。
+            </p>
+
+            <ul class="tag-list">
+              <li>HTML / CSS</li>
+              <li>JavaScript</li>
+              <li>jQuery</li>
+              <li>WordPress</li>
+              <li>Sass</li>
+              <li>Figma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="career">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">career</span>
+          <h2 class="section-title">経歴</h2>
+          <p class="section-text">
+            年ごとの流れが見やすい、タイムライン形式です。
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item fade-up">
+            <span class="timeline-year">2021</span>
+            <h3 class="timeline-title">Web制作の学習を開始</h3>
+            <p class="timeline-text">
+              HTML/CSSの基礎から学び、模写コーディングやレスポンシブ対応を中心に学習しました。
+            </p>
+          </div>
+
+          <div class="timeline-item fade-up">
+            <span class="timeline-year">2022</span>
+            <h3 class="timeline-title">JavaScript・jQueryの実装を学習</h3>
+            <p class="timeline-text">
+              ハンバーガーメニュー、アコーディオン、スライダー、フェードインなどの動きを実装できるようになりました。
+            </p>
+          </div>
+
+          <div class="timeline-item fade-up">
+            <span class="timeline-year">2023</span>
+            <h3 class="timeline-title">WordPress化に取り組む</h3>
+            <p class="timeline-text">
+              オリジナルテーマ化、カスタム投稿、ACFによる更新しやすいサイト作成を学習しました。
+            </p>
+          </div>
+
+          <div class="timeline-item fade-up">
+            <span class="timeline-year">2024 - Now</span>
+            <h3 class="timeline-title">実績作りと案件対応</h3>
+            <p class="timeline-text">
+              自主制作と実案件を通して、より見やすく・運用しやすいWebサイト制作を目指しています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">skills</span>
+          <h2 class="section-title">できること</h2>
+          <p class="section-text">
+            スキルバーは画面内に入ったタイミングで伸びるようにしています。
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card fade-up" style="--skill-level: 90%;">
+            <div class="skill-top">
+              <h3 class="skill-name">HTML / CSS</h3>
+              <span class="skill-rate">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill"></div>
+            </div>
+            <p class="skill-desc">
+              デザインカンプをもとに、PC・スマホ対応を意識した丁寧なコーディングが可能です。
+            </p>
+          </article>
+
+          <article class="skill-card fade-up" style="--skill-level: 75%;">
+            <div class="skill-top">
+              <h3 class="skill-name">JavaScript</h3>
+              <span class="skill-rate">75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill"></div>
+            </div>
+            <p class="skill-desc">
+              スムーススクロール、フェードイン、モーダル、簡単なインタラクション実装に対応できます。
+            </p>
+          </article>
+
+          <article class="skill-card fade-up" style="--skill-level: 80%;">
+            <div class="skill-top">
+              <h3 class="skill-name">jQuery</h3>
+              <span class="skill-rate">80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill"></div>
+            </div>
+            <p class="skill-desc">
+              ハンバーガーメニューやスライダーなど、既存サイトでも扱いやすい動きの実装が可能です。
+            </p>
+          </article>
+
+          <article class="skill-card fade-up" style="--skill-level: 78%;">
+            <div class="skill-top">
+              <h3 class="skill-name">WordPress</h3>
+              <span class="skill-rate">78%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill"></div>
+            </div>
+            <p class="skill-desc">
+              オリジナルテーマ化、ACFでの更新項目追加、投稿一覧表示などの基本実装に対応できます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">works</span>
+          <h2 class="section-title">制作実績</h2>
+          <p class="section-text">
+            画像・タイトル・説明文・リンク先を差し替えて使ってください。
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <a href="#" class="work-card fade-up">
+            <img src="images/work01.jpg" alt="制作実績1" class="work-thumb" />
+            <div class="work-body">
+              <span class="work-category">Website</span>
+              <h3 class="work-title">コーポレートサイト制作</h3>
+              <p class="work-text">
+                デザインカンプをもとに、下層ページを含むサイトを静的コーディングで制作しました。
+              </p>
+              <div class="work-tags">
+                <span>HTML/CSS</span>
+                <span>JavaScript</span>
+                <span>Responsive</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="work-card fade-up">
+            <img src="images/work02.jpg" alt="制作実績2" class="work-thumb" />
+            <div class="work-body">
+              <span class="work-category">LP</span>
+              <h3 class="work-title">ランディングページ制作</h3>
+              <p class="work-text">
+                FVの訴求を意識しながら、CTAまでの導線が自然につながるように実装しました。
+              </p>
+              <div class="work-tags">
+                <span>Sass</span>
+                <span>Animation</span>
+                <span>Figma</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="work-card fade-up">
+            <img src="images/work03.jpg" alt="制作実績3" class="work-thumb" />
+            <div class="work-body">
+              <span class="work-category">WordPress</span>
+              <h3 class="work-title">オリジナルテーマ化</h3>
+              <p class="work-text">
+                静的HTMLからWordPress化し、投稿・カスタムフィールドで更新しやすい形に整えました。
+              </p>
+              <div class="work-tags">
+                <span>WordPress</span>
+                <span>ACF</span>
+                <span>PHP</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head fade-up">
+          <span class="section-label">contact</span>
+          <h2 class="section-title">お問い合わせ</h2>
+          <p class="section-text">
+            フォームはデザイン用です。実運用する場合はFormspreeやWordPressのContact Form 7等につないでください。
+          </p>
+        </div>
+
+        <div class="contact-box fade-up">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <p>
+                Webサイト制作や修正のご相談など、<br />
+                お気軽にお問い合わせください。
+              </p>
+              <ul class="contact-list">
+                <li>・LP制作</li>
+                <li>・コーポレートサイト制作</li>
+                <li>・既存サイトの修正</li>
+                <li>・WordPress化</li>
+              </ul>
+            </div>
+
+            <form class="contact-form">
+              <div class="form-group">
+                <label for="name">お名前</label>
+                <input type="text" id="name" placeholder="山田 花子" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">メールアドレス</label>
+                <input type="email" id="email" placeholder="sample@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="message">お問い合わせ内容</label>
+                <textarea id="message" placeholder="ご相談内容をご記入ください。"></textarea>
+              </div>
+
+              <p class="form-note">
+                ※このフォームはサンプルです。送信機能は未接続です。
+              </p>
+
+              <button type="submit" class="btn btn-primary">送信する</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 My Portfolio All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ローディング
+    window.addEventListener("load", () => {
+      const loading = document.getElementById("loading");
+      setTimeout(() => {
+        loading.classList.add("hide");
+      }, 700);
+    });
+
+    // ヘッダースクロール背景
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 30) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    });
+
+    // ハンバーガーメニュー
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("nav");
+    const navLinks = document.querySelectorAll(".nav a");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      nav.classList.toggle("active");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        nav.classList.remove("active");
+      });
+    });
+
+    // フェードイン
+    const fadeEls = document.querySelectorAll(".fade-up, .skill-card");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2
+      }
+    );
+
+    fadeEls.forEach((el) => observer.observe(el));
+
+    // サンプルフォーム送信抑止
+    const form = document.querySelector(".contact-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("このフォームはサンプルのため、送信機能は未接続です。");
+    });
+  </script>
+</body>
+</html>
