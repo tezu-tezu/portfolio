@@ -3,24 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
+  <title>てづ | Web制作ポートフォリオ</title>
   <meta
     name="description"
-    content="コーダー・Web制作向けのシンプルな1ページポートフォリオです。"
+    content="てづのWeb制作ポートフォリオ。やさしく、見やすく、伝わるWebサイト制作を心がけています。"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    rel="stylesheet"
   />
 
   <style>
     :root {
-      --bg: #f7f5f1;
-      --bg-sub: #ece8e0;
-      --text: #3f433d;
-      --sub-text: #6f756d;
-      --line: #d8d3c9;
-      --main: #879283;
-      --main-dark: #6f796d;
+      --bg: #f8f5ef;
+      --bg-sub: #f1ece4;
       --white: #ffffff;
-      --shadow: 0 10px 30px rgba(63, 67, 61, 0.08);
-      --radius: 20px;
+      --main: #6f8068;
+      --main-deep: #56634f;
+      --brown: #8a664d;
+      --brown-soft: #b18d72;
+      --text: #333333;
+      --sub-text: #6d6d6d;
+      --line: #ddd3c7;
+      --shadow: 0 12px 30px rgba(72, 60, 50, 0.08);
+      --radius: 24px;
       --max-width: 1120px;
     }
 
@@ -35,17 +45,20 @@
     }
 
     body {
-      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: "Noto Sans JP", sans-serif;
       color: var(--text);
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(111, 128, 104, 0.10), transparent 25%),
+        radial-gradient(circle at right bottom, rgba(177, 141, 114, 0.08), transparent 22%),
+        var(--bg);
       line-height: 1.8;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     img {
+      display: block;
       max-width: 100%;
       height: auto;
-      display: block;
     }
 
     a {
@@ -67,89 +80,72 @@
     }
 
     .section-head {
-      margin-bottom: 48px;
+      margin-bottom: 50px;
     }
 
     .section-label {
       display: inline-block;
-      font-size: 0.85rem;
+      margin-bottom: 12px;
       color: var(--main);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      margin-bottom: 10px;
+      font-size: 0.9rem;
       font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
 
     .section-title {
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-family: "Inria Serif", serif;
+      font-size: clamp(2rem, 3vw, 3rem);
       line-height: 1.3;
-      font-weight: 700;
+      font-weight: 400;
     }
 
     .section-text {
       margin-top: 14px;
       color: var(--sub-text);
-      font-size: 0.98rem;
+      max-width: 720px;
     }
 
-    /* loading */
-    #loading {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 9999;
-      display: grid;
-      place-items: center;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
-    }
-
-    #loading.hide {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .loading-inner {
-      text-align: center;
-    }
-
-    .loading-text {
-      font-size: 0.9rem;
-      letter-spacing: 0.3em;
-      color: var(--main);
-      margin-bottom: 20px;
-    }
-
-    .loading-dots {
-      display: flex;
-      gap: 12px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      min-width: 180px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      transition: 0.3s ease;
+      font-weight: 500;
     }
 
-    .loading-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+    .btn-primary {
       background: var(--main);
-      animation: dots 1s infinite ease-in-out;
+      color: #fff;
     }
 
-    .loading-dots span:nth-child(2) {
-      animation-delay: 0.15s;
+    .btn-primary:hover {
+      background: var(--main-deep);
+      transform: translateY(-2px);
     }
 
-    .loading-dots span:nth-child(3) {
-      animation-delay: 0.3s;
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--line);
     }
 
-    @keyframes dots {
-      0%, 80%, 100% {
-        transform: scale(0.6);
-        opacity: 0.5;
-      }
-      40% {
-        transform: scale(1);
-        opacity: 1;
-      }
+    .btn-secondary:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* header */
@@ -159,13 +155,13 @@
       left: 0;
       width: 100%;
       z-index: 1000;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      transition: 0.3s ease;
     }
 
     .header.scrolled {
-      background: rgba(247, 245, 241, 0.92);
+      background: rgba(248, 245, 239, 0.88);
       backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(63, 67, 61, 0.06);
+      box-shadow: 0 6px 20px rgba(72, 60, 50, 0.06);
     }
 
     .header-inner {
@@ -175,26 +171,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
     }
 
     .logo {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      white-space: nowrap;
+      font-family: "Inria Serif", serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
     }
 
     .nav-list {
       display: flex;
-      align-items: center;
       gap: 28px;
+      align-items: center;
     }
 
     .nav-list a {
       position: relative;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.94rem;
     }
 
     .nav-list a::after {
@@ -218,9 +211,9 @@
       height: 42px;
       border: none;
       background: transparent;
-      cursor: pointer;
       position: relative;
-      z-index: 1100;
+      cursor: pointer;
+      z-index: 1001;
     }
 
     .hamburger span {
@@ -232,17 +225,9 @@
       transition: 0.3s ease;
     }
 
-    .hamburger span:nth-child(1) {
-      top: 13px;
-    }
-
-    .hamburger span:nth-child(2) {
-      top: 20px;
-    }
-
-    .hamburger span:nth-child(3) {
-      top: 27px;
-    }
+    .hamburger span:nth-child(1) { top: 13px; }
+    .hamburger span:nth-child(2) { top: 20px; }
+    .hamburger span:nth-child(3) { top: 27px; }
 
     .hamburger.active span:nth-child(1) {
       transform: translateY(7px) rotate(45deg);
@@ -261,13 +246,8 @@
       min-height: 100svh;
       display: flex;
       align-items: center;
-      padding: 120px 0 80px;
-      position: relative;
+      padding: 130px 0 80px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at top left, rgba(135,146,131,0.18), transparent 30%),
-        radial-gradient(circle at right 20% bottom 10%, rgba(135,146,131,0.12), transparent 24%),
-        var(--bg);
     }
 
     .hero-grid {
@@ -277,27 +257,37 @@
       align-items: center;
     }
 
-    .hero-copy .sub {
+    .hero-copy .hero-label {
+      display: inline-block;
+      margin-bottom: 20px;
       color: var(--main);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin-bottom: 18px;
-      display: inline-block;
       font-weight: 700;
     }
 
     .hero-title {
+      font-family: "Inria Serif", serif;
       font-size: clamp(2.4rem, 6vw, 5rem);
-      line-height: 1.15;
-      letter-spacing: 0.06em;
+      line-height: 1.18;
+      font-weight: 400;
       margin-bottom: 24px;
     }
 
+    .hero-title .jp {
+      display: block;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
     .hero-text {
-      max-width: 560px;
+      max-width: 580px;
       color: var(--sub-text);
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .hero-btns {
@@ -306,267 +296,205 @@
       gap: 16px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-width: 180px;
-      padding: 15px 22px;
-      border-radius: 999px;
-      transition: 0.3s ease;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--main);
-      color: var(--white);
-    }
-
-    .btn-primary:hover {
-      background: var(--main-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      border-color: var(--line);
-      background: rgba(255,255,255,0.65);
-    }
-
-    .btn-secondary:hover {
-      background: var(--white);
-      transform: translateY(-2px);
-    }
-
-    .hero-visual {
+    .hero-visual-wrap {
       position: relative;
     }
 
-    .hero-card {
-      background: rgba(255,255,255,0.72);
-      border: 1px solid rgba(255,255,255,0.8);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
       padding: 20px;
+      box-shadow: var(--shadow);
     }
 
-    .hero-image {
+    .hero-visual img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      border-radius: 20px;
+      border-radius: 22px;
       background: #ddd;
     }
 
-    .hero-mini {
+    .hero-card {
       position: absolute;
-      right: -18px;
-      bottom: -20px;
+      right: -20px;
+      bottom: -24px;
       background: var(--white);
-      box-shadow: var(--shadow);
       border-radius: 18px;
-      padding: 16px 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
       min-width: 220px;
     }
 
-    .hero-mini small {
+    .hero-card small {
       color: var(--sub-text);
       display: block;
       margin-bottom: 8px;
+      font-size: 0.85rem;
     }
 
-    .hero-mini strong {
-      font-size: 1.1rem;
+    .hero-card strong {
       display: block;
-      margin-bottom: 4px;
-    }
-
-    .scroll-guide {
-      position: absolute;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      font-size: 0.8rem;
-      color: var(--sub-text);
-      letter-spacing: 0.16em;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--main-deep);
     }
 
     /* about */
-    .about-wrap {
+    .about-grid {
       display: grid;
       grid-template-columns: 340px 1fr;
-      gap: 50px;
+      gap: 56px;
       align-items: start;
     }
 
-    .about-photo {
+    .about-image {
       background: var(--white);
-      padding: 18px;
       border-radius: 24px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
-    .about-photo img {
-      border-radius: 18px;
+    .about-image img {
+      width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
+      border-radius: 18px;
       background: #ddd;
     }
 
     .about-name {
-      font-size: 1.6rem;
+      font-family: "Inria Serif", serif;
+      font-size: 2rem;
+      font-weight: 400;
       margin-bottom: 8px;
     }
 
-    .about-ruby {
-      color: var(--sub-text);
+    .about-role {
+      color: var(--main);
       font-size: 0.95rem;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .about-text p + p {
       margin-top: 18px;
     }
 
-    .tag-list {
+    .about-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
-    .tag-list li {
-      padding: 9px 14px;
-      border-radius: 999px;
+    .about-meta li {
+      padding: 8px 14px;
       background: var(--bg-sub);
+      border-radius: 999px;
+      font-size: 0.9rem;
       color: var(--text);
-      font-size: 0.9rem;
     }
 
-    /* career */
-    .timeline {
-      position: relative;
-      margin-top: 28px;
-      padding-left: 28px;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 0;
-      width: 2px;
-      height: 100%;
-      background: var(--line);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 0 0 36px 34px;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -28px;
-      top: 9px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--main);
-      box-shadow: 0 0 0 6px rgba(135,146,131,0.15);
-    }
-
-    .timeline-year {
-      display: inline-block;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      color: var(--main);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .timeline-title {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    .timeline-text {
-      color: var(--sub-text);
-    }
-
-    /* skills */
-    .skills-grid {
+    /* strengths */
+    .strength-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
-    .skill-card {
-      background: var(--white);
-      border-radius: 22px;
-      padding: 28px;
+    .strength-card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 24px;
+      padding: 30px 24px;
       box-shadow: var(--shadow);
     }
 
-    .skill-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
+    .strength-num {
+      font-family: "Inria Serif", serif;
+      font-size: 2rem;
+      color: var(--brown-soft);
+      margin-bottom: 10px;
     }
 
-    .skill-name {
-      font-size: 1.1rem;
+    .strength-title {
+      font-size: 1.05rem;
       font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .skill-rate {
-      font-size: 0.95rem;
-      color: var(--main);
-      font-weight: 700;
-    }
-
-    .skill-bar {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: #ecebe6;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .skill-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--main), #a7b2a1);
-      width: 0;
-      transition: width 1.2s ease;
-    }
-
-    .skill-card.is-visible .skill-fill {
-      width: var(--skill-level);
-    }
-
-    .skill-desc {
+    .strength-text {
       color: var(--sub-text);
       font-size: 0.95rem;
+    }
+
+    /* service */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .service-box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .service-box h3 {
+      font-family: "Inria Serif", serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .service-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--bg-sub);
+    }
+
+    .service-list li:last-child {
+      border-bottom: none;
+    }
+
+    .service-list strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .service-list span {
+      color: var(--sub-text);
+      font-size: 0.92rem;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool-list li {
+      padding: 10px 14px;
+      background: var(--bg-sub);
+      border-radius: 999px;
+      font-size: 0.92rem;
     }
 
     /* works */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
     }
 
     .work-card {
       background: var(--white);
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -574,39 +502,57 @@
 
     .work-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(63, 67, 61, 0.12);
+      box-shadow: 0 20px 40px rgba(72, 60, 50, 0.12);
     }
 
     .work-thumb {
+      width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      background: #d9d9d9;
+      background: #ddd;
     }
 
     .work-body {
-      padding: 22px;
+      padding: 26px;
     }
 
-    .work-category {
+    .work-num {
       display: inline-block;
-      margin-bottom: 12px;
-      font-size: 0.8rem;
       color: var(--main);
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
     }
 
     .work-title {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
+      font-size: 1.15rem;
       line-height: 1.5;
+      margin-bottom: 14px;
     }
 
     .work-text {
       color: var(--sub-text);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .work-info {
+      display: grid;
+      gap: 10px;
       margin-bottom: 16px;
+    }
+
+    .work-info li {
+      font-size: 0.92rem;
+      color: var(--text);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bg-sub);
+    }
+
+    .work-info li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .work-tags {
@@ -616,65 +562,73 @@
     }
 
     .work-tags span {
-      font-size: 0.8rem;
       padding: 7px 10px;
-      background: var(--bg-sub);
       border-radius: 999px;
+      background: var(--bg-sub);
+      font-size: 0.82rem;
     }
 
     /* contact */
     .contact-box {
-      background: var(--white);
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(241,236,228,0.92));
       border-radius: 28px;
-      padding: 34px;
+      padding: 40px;
       box-shadow: var(--shadow);
     }
 
-    .contact-grid {
+    .contact-inner {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
     }
 
-    .contact-info p {
+    .contact-copy h3 {
+      font-family: "Inria Serif", serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .contact-copy p {
       color: var(--sub-text);
       margin-bottom: 18px;
     }
 
     .contact-list li + li {
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
-    .contact-form {
-      display: grid;
-      gap: 18px;
+    .contact-mail {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--main-deep);
+      font-weight: 500;
+      word-break: break-all;
     }
 
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font: inherit;
-      background: #fcfbf9;
-    }
-
-    .form-group textarea {
-      min-height: 160px;
-      resize: vertical;
-    }
-
-    .form-note {
+    .contact-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
       color: var(--sub-text);
-      font-size: 0.86rem;
+    }
+
+    .contact-mini {
+      background: rgba(255,255,255,0.72);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.75);
+    }
+
+    .contact-mini h4 {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .contact-mini ul li {
+      color: var(--sub-text);
+      font-size: 0.94rem;
+      margin-top: 8px;
     }
 
     /* footer */
@@ -685,39 +639,23 @@
       font-size: 0.88rem;
     }
 
-    /* fade */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .fade-up.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* responsive */
     @media (max-width: 960px) {
       .hero-grid,
-      .about-wrap,
-      .contact-grid,
-      .skills-grid,
-      .works-grid {
+      .about-grid,
+      .service-grid,
+      .contact-inner,
+      .works-grid,
+      .strength-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        padding-top: 120px;
-      }
-
-      .hero-visual {
+      .hero-visual-wrap {
         max-width: 560px;
       }
 
-      .hero-mini {
-        right: 12px;
-        bottom: -12px;
+      .hero-card {
+        right: 10px;
       }
     }
 
@@ -737,7 +675,7 @@
       .nav {
         position: fixed;
         inset: 0;
-        background: rgba(247, 245, 241, 0.98);
+        background: rgba(248, 245, 239, 0.97);
         display: grid;
         place-items: center;
         opacity: 0;
@@ -755,65 +693,45 @@
         gap: 22px;
       }
 
-      .nav-list a {
-        font-size: 1.1rem;
+      .hero {
+        padding-top: 120px;
       }
 
-      .hero-title {
-        font-size: clamp(2.2rem, 10vw, 3.6rem);
-      }
-
-      .hero-mini {
+      .hero-card {
         position: static;
         margin-top: 16px;
       }
 
       .contact-box {
-        padding: 24px;
+        padding: 28px 22px;
       }
     }
 
     @media (max-width: 480px) {
-      .btn {
+      .hero-btns .btn {
         width: 100%;
       }
 
-      .timeline {
-        padding-left: 18px;
-      }
-
-      .timeline-item {
-        padding-left: 26px;
-      }
-
-      .timeline-item::before {
-        left: -18px;
+      .work-body,
+      .service-box,
+      .strength-card {
+        padding: 22px;
       }
     }
   </style>
 </head>
-
 <body>
-  <div id="loading">
-    <div class="loading-inner">
-      <p class="loading-text">LOADING</p>
-      <div class="loading-dots">
-        <span></span><span></span><span></span>
-      </div>
-    </div>
-  </div>
-
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="#top" class="logo">MY PORTFOLIO</a>
+      <a href="#top" class="logo">Tezu</a>
 
       <nav class="nav" id="nav">
         <ul class="nav-list">
           <li><a href="#top">HOME</a></li>
           <li><a href="#about">ABOUT</a></li>
-          <li><a href="#career">CAREER</a></li>
-          <li><a href="#skills">SKILL</a></li>
-          <li><a href="#works">WORK</a></li>
+          <li><a href="#strength">STRENGTH</a></li>
+          <li><a href="#service">SERVICE</a></li>
+          <li><a href="#works">WORKS</a></li>
           <li><a href="#contact">CONTACT</a></li>
         </ul>
       </nav>
@@ -830,15 +748,14 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy fade-up">
-          <span class="sub">web coder / portfolio</span>
+          <span class="hero-label">web production portfolio</span>
           <h1 class="hero-title">
-            あたたかく、見やすく、<br />
-            伝わるWebサイトをつくる
+            てづ
+            <span class="jp">やさしく、見やすく、伝わるWebサイトを。</span>
           </h1>
           <p class="hero-text">
-            ご覧いただきありがとうございます。<br />
-            コーディングとWordPress実装を中心に学習・制作を行っている
-            Webコーダーのポートフォリオです。
+            丁寧なコーディングと運用目線を大切に、<br />
+            使う側にも見る側にもやさしいWebサイト制作を心がけています。
           </p>
           <div class="hero-btns">
             <a href="#works" class="btn btn-primary">制作実績を見る</a>
@@ -846,23 +763,17 @@
           </div>
         </div>
 
-        <div class="hero-visual fade-up">
-          <div class="hero-card">
-            <img
-              src="images/profile.jpg"
-              alt="プロフィール画像"
-              class="hero-image"
-            />
+        <div class="hero-visual-wrap fade-up">
+          <div class="hero-visual">
+            <img src="images/profile.jpg" alt="てづのプロフィール写真" />
           </div>
-          <div class="hero-mini">
-            <small>Specialty</small>
-            <strong>HTML / CSS / JS</strong>
-            <p>シンプルでやさしい雰囲気のサイト制作</p>
+          <div class="hero-card">
+            <small>Role</small>
+            <strong>Web制作</strong>
+            <p>丁寧な実装と、伝わる見せ方を大切にしています。</p>
           </div>
         </div>
       </div>
-
-      <div class="scroll-guide">SCROLL</div>
     </section>
 
     <section class="section" id="about">
@@ -870,151 +781,139 @@
         <div class="section-head fade-up">
           <span class="section-label">about</span>
           <h2 class="section-title">私について</h2>
-          <p class="section-text">
-            ここはご自身の経歴や想いに合わせて書き換えてください。
-          </p>
         </div>
 
-        <div class="about-wrap">
-          <div class="about-photo fade-up">
-            <img src="images/about-profile.jpg" alt="プロフィール写真" />
+        <div class="about-grid">
+          <div class="about-image fade-up">
+            <img src="images/about.jpg" alt="てづの写真" />
           </div>
 
-          <div class="about-text fade-up">
-            <h3 class="about-name">山田 花子</h3>
-            <p class="about-ruby">やまだ はなこ / Web Coder</p>
+          <div class="fade-up">
+            <h3 class="about-name">てづ</h3>
+            <p class="about-role">Web制作</p>
 
-            <p>
-              大学卒業後は接客業・事務職を経験し、その後Web制作の学習を開始しました。
-              デザインカンプをもとに、見る人にとってわかりやすく、
-              心地よく閲覧できるサイトを丁寧に実装することを大切にしています。
-            </p>
-            <p>
-              現在はHTML/CSS、JavaScript、WordPressを中心に学習と制作を継続しながら、
-              実案件や自主制作を通してスキルアップに取り組んでいます。
-            </p>
+            <div class="about-text">
+              <p>
+                1997年生まれ、愛知県在住。<br />
+                美容看護師兼営業スタッフとして働きながら、
+                お客様の目にとまるホームページの重要性を考えるようになり、
+                Web制作を始めました。
+              </p>
 
-            <ul class="tag-list">
-              <li>HTML / CSS</li>
-              <li>JavaScript</li>
-              <li>jQuery</li>
-              <li>WordPress</li>
-              <li>Sass</li>
-              <li>Figma</li>
+              <p>
+                他社と競合していく中で、ホームページの印象や情報の伝わり方が
+                集客や信頼感に大きく影響することに気づき、
+                必要としている人に必要な情報が届くサイトを作りたいと思ったことがきっかけです。
+              </p>
+
+              <p>
+                丁寧な実装、見やすさ、レスポンシブ対応、修正しやすさを大切にしながら、
+                使う側・見る側の両方にとって使いやすいサイト制作を心がけています。
+                また、SNS運用経験を活かし、見せ方や伝わり方も意識したご提案を行っています。
+              </p>
+            </div>
+
+            <ul class="about-meta">
+              <li>愛知県在住</li>
+              <li>美容看護師 / 営業スタッフ</li>
+              <li>漫画・ゲーム</li>
+              <li>腸活</li>
+              <li>インテリア探し</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="career">
+    <section class="section" id="strength">
       <div class="container">
         <div class="section-head fade-up">
-          <span class="section-label">career</span>
-          <h2 class="section-title">経歴</h2>
+          <span class="section-label">strength</span>
+          <h2 class="section-title">大切にしていること</h2>
           <p class="section-text">
-            年ごとの流れが見やすい、タイムライン形式です。
+            実装だけでなく、見やすさや運用のしやすさまで含めて、丁寧に制作します。
           </p>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-item fade-up">
-            <span class="timeline-year">2021</span>
-            <h3 class="timeline-title">Web制作の学習を開始</h3>
-            <p class="timeline-text">
-              HTML/CSSの基礎から学び、模写コーディングやレスポンシブ対応を中心に学習しました。
+        <div class="strength-grid">
+          <article class="strength-card fade-up">
+            <div class="strength-num">01</div>
+            <h3 class="strength-title">丁寧で見やすい実装</h3>
+            <p class="strength-text">
+              デザインの雰囲気を大切にしながら、情報が整理されて見やすい実装を心がけています。
             </p>
-          </div>
+          </article>
 
-          <div class="timeline-item fade-up">
-            <span class="timeline-year">2022</span>
-            <h3 class="timeline-title">JavaScript・jQueryの実装を学習</h3>
-            <p class="timeline-text">
-              ハンバーガーメニュー、アコーディオン、スライダー、フェードインなどの動きを実装できるようになりました。
+          <article class="strength-card fade-up">
+            <div class="strength-num">02</div>
+            <h3 class="strength-title">運用を見据えた制作</h3>
+            <p class="strength-text">
+              修正や更新のしやすさも意識し、公開後も扱いやすいサイトづくりを大切にしています。
             </p>
-          </div>
+          </article>
 
-          <div class="timeline-item fade-up">
-            <span class="timeline-year">2023</span>
-            <h3 class="timeline-title">WordPress化に取り組む</h3>
-            <p class="timeline-text">
-              オリジナルテーマ化、カスタム投稿、ACFによる更新しやすいサイト作成を学習しました。
+          <article class="strength-card fade-up">
+            <div class="strength-num">03</div>
+            <h3 class="strength-title">伝わる見せ方</h3>
+            <p class="strength-text">
+              SNS運用経験も活かし、ユーザーにとって伝わりやすく、目に留まりやすい見せ方を意識しています。
             </p>
-          </div>
-
-          <div class="timeline-item fade-up">
-            <span class="timeline-year">2024 - Now</span>
-            <h3 class="timeline-title">実績作りと案件対応</h3>
-            <p class="timeline-text">
-              自主制作と実案件を通して、より見やすく・運用しやすいWebサイト制作を目指しています。
-            </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="skills">
+    <section class="section" id="service">
       <div class="container">
         <div class="section-head fade-up">
-          <span class="section-label">skills</span>
-          <h2 class="section-title">できること</h2>
-          <p class="section-text">
-            スキルバーは画面内に入ったタイミングで伸びるようにしています。
-          </p>
+          <span class="section-label">service</span>
+          <h2 class="section-title">対応可能な業務</h2>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-card fade-up" style="--skill-level: 90%;">
-            <div class="skill-top">
-              <h3 class="skill-name">HTML / CSS</h3>
-              <span class="skill-rate">90%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-fill"></div>
-            </div>
-            <p class="skill-desc">
-              デザインカンプをもとに、PC・スマホ対応を意識した丁寧なコーディングが可能です。
-            </p>
-          </article>
+        <div class="service-grid">
+          <div class="service-box fade-up">
+            <h3>Service</h3>
+            <ul class="service-list">
+              <li>
+                <strong>Webサイト制作</strong>
+                <span>LP、コーポレートサイト、下層ページのコーディングに対応します。</span>
+              </li>
+              <li>
+                <strong>レスポンシブ対応</strong>
+                <span>スマートフォン・タブレット・PCなど各端末に合わせて調整します。</span>
+              </li>
+              <li>
+                <strong>WordPress化 / ACF実装</strong>
+                <span>更新しやすい形を意識して構築します。</span>
+              </li>
+              <li>
+                <strong>既存サイト修正</strong>
+                <span>表示崩れやデザイン調整、動きの追加なども対応可能です。</span>
+              </li>
+              <li>
+                <strong>お問い合わせフォーム / 公開作業</strong>
+                <span>フォーム実装からサーバーアップまで対応します。</span>
+              </li>
+            </ul>
+          </div>
 
-          <article class="skill-card fade-up" style="--skill-level: 75%;">
-            <div class="skill-top">
-              <h3 class="skill-name">JavaScript</h3>
-              <span class="skill-rate">75%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-fill"></div>
-            </div>
-            <p class="skill-desc">
-              スムーススクロール、フェードイン、モーダル、簡単なインタラクション実装に対応できます。
-            </p>
-          </article>
-
-          <article class="skill-card fade-up" style="--skill-level: 80%;">
-            <div class="skill-top">
-              <h3 class="skill-name">jQuery</h3>
-              <span class="skill-rate">80%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-fill"></div>
-            </div>
-            <p class="skill-desc">
-              ハンバーガーメニューやスライダーなど、既存サイトでも扱いやすい動きの実装が可能です。
-            </p>
-          </article>
-
-          <article class="skill-card fade-up" style="--skill-level: 78%;">
-            <div class="skill-top">
-              <h3 class="skill-name">WordPress</h3>
-              <span class="skill-rate">78%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-fill"></div>
-            </div>
-            <p class="skill-desc">
-              オリジナルテーマ化、ACFでの更新項目追加、投稿一覧表示などの基本実装に対応できます。
-            </p>
-          </article>
+          <div class="service-box fade-up">
+            <h3>Tools / Skills</h3>
+            <ul class="tool-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Sass</li>
+              <li>JavaScript</li>
+              <li>jQuery</li>
+              <li>WordPress</li>
+              <li>ACF</li>
+              <li>Figma</li>
+              <li>STUDIO</li>
+              <li>レスポンシブ対応</li>
+              <li>フォーム実装</li>
+              <li>サイト公開</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -1025,58 +924,64 @@
           <span class="section-label">works</span>
           <h2 class="section-title">制作実績</h2>
           <p class="section-text">
-            画像・タイトル・説明文・リンク先を差し替えて使ってください。
+            やさしさや信頼感が伝わるデザインを意識しながら、目的に合わせたサイト制作を行っています。
           </p>
         </div>
 
         <div class="works-grid">
-          <a href="#" class="work-card fade-up">
-            <img src="images/work01.jpg" alt="制作実績1" class="work-thumb" />
+          <article class="work-card fade-up">
+            <img src="images/work01.jpg" alt="ポイ活LPのイメージ" class="work-thumb" />
             <div class="work-body">
-              <span class="work-category">Website</span>
-              <h3 class="work-title">コーポレートサイト制作</h3>
+              <span class="work-num">01</span>
+              <h3 class="work-title">ポイ活で家計にゆとりを。家族世帯向けLP</h3>
               <p class="work-text">
-                デザインカンプをもとに、下層ページを含むサイトを静的コーディングで制作しました。
+                家族世帯、とくにママ層をメインターゲットにしたLPを制作しました。
+                ギラギラとした訴求ではなく、安心感を持って読み進められるよう、
+                やわらかな色使いと落ち着いたデザインを意識しています。
+                いただいた台本の魅力を活かしながら、内容が自然に伝わる構成を心がけました。
               </p>
-              <div class="work-tags">
-                <span>HTML/CSS</span>
-                <span>JavaScript</span>
-                <span>Responsive</span>
-              </div>
-            </div>
-          </a>
 
-          <a href="#" class="work-card fade-up">
-            <img src="images/work02.jpg" alt="制作実績2" class="work-thumb" />
-            <div class="work-body">
-              <span class="work-category">LP</span>
-              <h3 class="work-title">ランディングページ制作</h3>
-              <p class="work-text">
-                FVの訴求を意識しながら、CTAまでの導線が自然につながるように実装しました。
-              </p>
+              <ul class="work-info">
+                <li><strong>担当範囲：</strong>デザイン / STUDIO実装</li>
+                <li><strong>使用ツール：</strong>Figma / STUDIO</li>
+                <li><strong>ターゲット：</strong>家族世帯・ママ層</li>
+              </ul>
+
               <div class="work-tags">
-                <span>Sass</span>
-                <span>Animation</span>
+                <span>LP</span>
                 <span>Figma</span>
+                <span>STUDIO</span>
+                <span>女性向け</span>
               </div>
             </div>
-          </a>
+          </article>
 
-          <a href="#" class="work-card fade-up">
-            <img src="images/work03.jpg" alt="制作実績3" class="work-thumb" />
+          <article class="work-card fade-up">
+            <img src="images/work02.jpg" alt="ママ向け企業支援講座サイトのイメージ" class="work-thumb" />
             <div class="work-body">
-              <span class="work-category">WordPress</span>
-              <h3 class="work-title">オリジナルテーマ化</h3>
+              <span class="work-num">02</span>
+              <h3 class="work-title">ママ向け企業支援講座サイト</h3>
               <p class="work-text">
-                静的HTMLからWordPress化し、投稿・カスタムフィールドで更新しやすい形に整えました。
+                実在する講座サービスをもとに、4ページ構成のサイトを制作しました。
+                お問い合わせフォーム実装からサーバーアップまで対応しています。
+                サービス提供者の人柄や独自性が伝わるよう、
+                やさしさと信頼感のある雰囲気づくりを意識しました。
               </p>
+
+              <ul class="work-info">
+                <li><strong>担当範囲：</strong>デザイン / コーディング / WordPress化 / フォーム実装 / 公開作業</li>
+                <li><strong>使用技術：</strong>Figma / HTML / Sass / JavaScript / WordPress</li>
+                <li><strong>ページ数：</strong>4ページ</li>
+              </ul>
+
               <div class="work-tags">
                 <span>WordPress</span>
-                <span>ACF</span>
-                <span>PHP</span>
+                <span>HTML</span>
+                <span>Sass</span>
+                <span>JavaScript</span>
               </div>
             </div>
-          </a>
+          </article>
         </div>
       </div>
     </section>
@@ -1086,48 +991,38 @@
         <div class="section-head fade-up">
           <span class="section-label">contact</span>
           <h2 class="section-title">お問い合わせ</h2>
-          <p class="section-text">
-            フォームはデザイン用です。実運用する場合はFormspreeやWordPressのContact Form 7等につないでください。
-          </p>
         </div>
 
         <div class="contact-box fade-up">
-          <div class="contact-grid">
-            <div class="contact-info">
+          <div class="contact-inner">
+            <div class="contact-copy">
+              <h3>お気軽にご相談ください</h3>
               <p>
-                Webサイト制作や修正のご相談など、<br />
-                お気軽にお問い合わせください。
+                Webサイト制作、既存サイト修正、WordPress化など、
+                ご相談内容に合わせて丁寧に対応いたします。
               </p>
               <ul class="contact-list">
                 <li>・LP制作</li>
                 <li>・コーポレートサイト制作</li>
-                <li>・既存サイトの修正</li>
-                <li>・WordPress化</li>
+                <li>・レスポンシブ対応</li>
+                <li>・WordPress化 / ACF実装</li>
+                <li>・既存サイト修正</li>
               </ul>
+
+              <a href="mailto:sample@example.com" class="contact-mail">sample@example.com</a>
+              <p class="contact-note">24時間以内に返信いたします。</p>
             </div>
 
-            <form class="contact-form">
-              <div class="form-group">
-                <label for="name">お名前</label>
-                <input type="text" id="name" placeholder="山田 花子" />
-              </div>
-
-              <div class="form-group">
-                <label for="email">メールアドレス</label>
-                <input type="email" id="email" placeholder="sample@example.com" />
-              </div>
-
-              <div class="form-group">
-                <label for="message">お問い合わせ内容</label>
-                <textarea id="message" placeholder="ご相談内容をご記入ください。"></textarea>
-              </div>
-
-              <p class="form-note">
-                ※このフォームはサンプルです。送信機能は未接続です。
-              </p>
-
-              <button type="submit" class="btn btn-primary">送信する</button>
-            </form>
+            <div class="contact-mini">
+              <h4>ご依頼の際にいただけると嬉しい内容</h4>
+              <ul>
+                <li>・ご依頼内容</li>
+                <li>・サイトの目的</li>
+                <li>・ご希望納期</li>
+                <li>・デザインデータの有無</li>
+                <li>・参考サイト</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -1136,30 +1031,22 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 My Portfolio All rights reserved.</p>
+      <p>© 2026 Tezu Portfolio</p>
     </div>
   </footer>
 
   <script>
-    // ローディング
-    window.addEventListener("load", () => {
-      const loading = document.getElementById("loading");
-      setTimeout(() => {
-        loading.classList.add("hide");
-      }, 700);
-    });
-
-    // ヘッダースクロール背景
+    // header background
     const header = document.getElementById("header");
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 30) {
+      if (window.scrollY > 20) {
         header.classList.add("scrolled");
       } else {
         header.classList.remove("scrolled");
       }
     });
 
-    // ハンバーガーメニュー
+    // hamburger
     const hamburger = document.getElementById("hamburger");
     const nav = document.getElementById("nav");
     const navLinks = document.querySelectorAll(".nav a");
@@ -1176,8 +1063,8 @@
       });
     });
 
-    // フェードイン
-    const fadeEls = document.querySelectorAll(".fade-up, .skill-card");
+    // fade up animation
+    const fadeElements = document.querySelectorAll(".fade-up");
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1189,18 +1076,11 @@
         });
       },
       {
-        threshold: 0.2
+        threshold: 0.15
       }
     );
 
-    fadeEls.forEach((el) => observer.observe(el));
-
-    // サンプルフォーム送信抑止
-    const form = document.querySelector(".contact-form");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("このフォームはサンプルのため、送信機能は未接続です。");
-    });
+    fadeElements.forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
